@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>API Testing – QA with AMAR</title>
+  <link rel="stylesheet" href="style.css"/><link rel="stylesheet" href="topic.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span></a>
+    <div class="nav-links" id="navLinks"><a href="index.html" class="nav-link">Home</a><a href="index.html#topics" class="nav-link">Topics</a><a href="index.html#about" class="nav-link">About</a></div>
+    <div class="nav-right"><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </nav>
+  <div class="topic-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-icon" style="--ic:#3b82f6;--ib:rgba(59,130,246,0.08)"><i class="fas fa-plug"></i></div>
+        <div><div class="sidebar-label" style="color:#3b82f6">API Testing</div><div class="sidebar-count">28 Articles</div></div>
+      </div>
+      <nav class="sidebar-nav"><div class="snav-group"><div class="snav-title">Basics</div><a href="#intro" class="snav-link active"><i class="fas fa-circle-dot"></i> What is API Testing?</a><a href="#http" class="snav-link"><i class="fas fa-circle-dot"></i> HTTP Methods & Status Codes</a></div><div class="snav-group"><div class="snav-title">Postman</div><a href="#postman" class="snav-link"><i class="fas fa-circle-dot"></i> Postman Basics</a><a href="#collections" class="snav-link"><i class="fas fa-circle-dot"></i> Collections & Environments</a><a href="#scripts" class="snav-link"><i class="fas fa-circle-dot"></i> Pre-request & Test Scripts</a></div><div class="snav-group"><div class="snav-title">Automation</div><a href="#newman" class="snav-link"><i class="fas fa-circle-dot"></i> Newman CLI</a><a href="#python" class="snav-link"><i class="fas fa-circle-dot"></i> Python Requests</a><a href="#interview" class="snav-link"><i class="fas fa-circle-dot"></i> Interview Q&A</a></div></nav>
+    </aside>
+    <main class="topic-main">
+      <div class="topic-breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><a href="index.html#topics">Topics</a><i class="fas fa-chevron-right"></i><span style="color:#3b82f6">API Testing</span></div>
+      <div class="topic-hero" style="--tc:#3b82f6;--tb:rgba(59,130,246,0.08)">
+        <div class="th-icon"><i class="fas fa-plug"></i></div>
+        <div><h1>API Testing</h1><p>Structured, practical articles to master API Testing — from basics to advanced, written for real QA work.</p>
+        <div class="th-meta"><span><i class="fas fa-book-open"></i> 28 Articles</span><span><i class="fas fa-signal"></i> Beginner to Advanced</span></div></div>
+      </div>
+      <article class="content-section" id="intro"><h2><span class="cs-num">01</span> What is API Testing?</h2><p>API (Application Programming Interface) testing involves testing the API layer directly — bypassing the UI — to validate functionality, reliability, performance, and security. QA engineers test APIs using tools like Postman or code libraries like Python Requests.</p><div class="callout callout-info"><i class="fas fa-lightbulb"></i><div><strong>Why API Testing?</strong> APIs are faster to test than UI, run earlier in the cycle, and catch bugs before the frontend is even built.</div></div><ul class="content-list"><li>Test business logic directly without UI dependency</li><li>Faster execution than UI automation tests</li><li>Catches integration issues between services</li><li>Validates request/response structure and data</li></ul></article><article class="content-section" id="http"><h2><span class="cs-num">02</span> HTTP Methods & Status Codes</h2><div class="join-visual"><div class="jv-item" style="--jc:#10b981"><div class="jv-label">GET</div><div class="jv-desc">Retrieve data — should not change state. Expect 200 OK.</div></div><div class="jv-item" style="--jc:#3b82f6"><div class="jv-label">POST</div><div class="jv-desc">Create new resource. Expect 201 Created.</div></div><div class="jv-item" style="--jc:#f97316"><div class="jv-label">PUT/PATCH</div><div class="jv-desc">Update existing resource. Expect 200 OK.</div></div><div class="jv-item" style="--jc:#ec4899"><div class="jv-label">DELETE</div><div class="jv-desc">Remove a resource. Expect 200 or 204 No Content.</div></div></div></article><article class="content-section" id="postman"><h2><span class="cs-num">03</span> Postman Basics</h2><p>Postman is the most popular tool for API testing. It allows you to send HTTP requests, inspect responses, write test assertions, and organize tests into collections.</p><div class="code-snippet"><div class="cs-bar"><span>Postman Test Script (JavaScript)</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div><pre>// Test status code
+pm.test("Status 200 OK", function() {
+    pm.response.to.have.status(200);
+});
+
+// Test response body
+pm.test("Token exists in response", function() {
+    var json = pm.response.json();
+    pm.expect(json).to.have.property("token");
+});
+
+// Test response time
+pm.test("Response time < 500ms", function() {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});</pre></div></article><article class="content-section" id="interview"><h2><span class="cs-num">08</span> Interview Q&A</h2><div class="qa-list"><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What is the difference between REST and SOAP?</div><div class="qa-a"><strong>REST</strong> uses HTTP, is stateless, and returns JSON/XML. It is lightweight and widely used. <strong>SOAP</strong> is a protocol that uses XML exclusively and has strict standards — used mostly in enterprise/banking systems.</div></div><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What do you validate in an API test?</div><div class="qa-a">Status code, response body structure, data values, response time, headers, error messages, and authentication/authorization behavior.</div></div></div></article>
+      <div class="topic-nav-btns">
+        <a href="manual.html" class="tnb tnb-prev"><i class="fas fa-arrow-left"></i> Manual Testing</a>
+        <a href="sql.html" class="tnb tnb-next">SQL for QA <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    function copyCode(btn) { const pre=btn.closest('.code-snippet').querySelector('pre'); navigator.clipboard.writeText(pre.textContent).then(()=>{ btn.innerHTML='<i class="fas fa-check"></i> Copied!'; btn.style.color='var(--green)'; setTimeout(()=>{ btn.innerHTML='<i class="fas fa-copy"></i> Copy'; btn.style.color=''; },2000); }); }
+    const snavLinks=document.querySelectorAll('.snav-link');
+    const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){snavLinks.forEach(l=>l.classList.remove('active'));const l=document.querySelector('.snav-link[href="#'+en.target.id+'"]');if(l)l.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.content-section').forEach(s=>io.observe(s));
+  </script>
+</body>
+</html>

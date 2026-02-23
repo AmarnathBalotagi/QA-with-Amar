@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manual Testing – QA with AMAR</title>
+  <link rel="stylesheet" href="style.css"/><link rel="stylesheet" href="topic.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span></a>
+    <div class="nav-links" id="navLinks"><a href="index.html" class="nav-link">Home</a><a href="index.html#topics" class="nav-link">Topics</a><a href="index.html#about" class="nav-link">About</a></div>
+    <div class="nav-right"><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </nav>
+  <div class="topic-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-icon" style="--ic:#f97316;--ib:rgba(249,115,22,0.12)"><i class="fas fa-clipboard-check"></i></div>
+        <div><div class="sidebar-label" style="color:#f97316">Manual Testing</div><div class="sidebar-count">32 Articles</div></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="snav-group"><div class="snav-title">Fundamentals</div>
+          <a href="#intro" class="snav-link active"><i class="fas fa-circle-dot"></i> What is Manual Testing?</a>
+          <a href="#types" class="snav-link"><i class="fas fa-circle-dot"></i> Types of Testing</a>
+          <a href="#sdlc" class="snav-link"><i class="fas fa-circle-dot"></i> SDLC & STLC</a>
+        </div>
+        <div class="snav-group"><div class="snav-title">Test Design</div>
+          <a href="#testcase" class="snav-link"><i class="fas fa-circle-dot"></i> Writing Test Cases</a>
+          <a href="#techniques" class="snav-link"><i class="fas fa-circle-dot"></i> Test Design Techniques</a>
+          <a href="#scenarios" class="snav-link"><i class="fas fa-circle-dot"></i> Test Scenarios</a>
+        </div>
+        <div class="snav-group"><div class="snav-title">Defect Management</div>
+          <a href="#bugreport" class="snav-link"><i class="fas fa-circle-dot"></i> Bug Reporting</a>
+          <a href="#lifecycle" class="snav-link"><i class="fas fa-circle-dot"></i> Defect Lifecycle</a>
+          <a href="#severity" class="snav-link"><i class="fas fa-circle-dot"></i> Severity vs Priority</a>
+        </div>
+        <div class="snav-group"><div class="snav-title">Process</div>
+          <a href="#agile" class="snav-link"><i class="fas fa-circle-dot"></i> Agile QA</a>
+          <a href="#interview" class="snav-link"><i class="fas fa-circle-dot"></i> Interview Q&A</a>
+        </div>
+      </nav>
+    </aside>
+    <main class="topic-main">
+      <div class="topic-breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><a href="index.html#topics">Topics</a><i class="fas fa-chevron-right"></i><span style="color:#f97316">Manual Testing</span></div>
+      <div class="topic-hero" style="--tc:#f97316;--tb:rgba(249,115,22,0.07)">
+        <div class="th-icon"><i class="fas fa-clipboard-check"></i></div>
+        <div>
+          <h1>Manual Testing</h1>
+          <p>Master the foundation of QA — test case writing, bug reporting, defect lifecycle, SDLC/STLC, and Agile testing practices.</p>
+          <div class="th-meta"><span><i class="fas fa-book-open"></i> 32 Articles</span><span><i class="fas fa-signal"></i> Beginner to Advanced</span><span><i class="fas fa-clock"></i> ~5 hours</span></div>
+        </div>
+      </div>
+      <article class="content-section" id="intro">
+        <h2><span class="cs-num">01</span> What is Manual Testing?</h2>
+        <p>Manual testing is the process of manually executing test cases without using automation tools, to identify bugs in a software application. The tester plays the role of an end user and uses most features of the application to ensure correct behavior.</p>
+        <div class="callout callout-info"><i class="fas fa-lightbulb"></i><div><strong>Key Point:</strong> Manual testing is essential for exploratory testing, usability testing, and scenarios where human judgment and intuition are critical.</div></div>
+        <ul class="content-list">
+          <li>No programming skills required to get started</li>
+          <li>Best for short-term projects and UI/UX validation</li>
+          <li>Exploratory testing relies entirely on manual effort</li>
+          <li>Identifies visual and usability issues automation misses</li>
+        </ul>
+      </article>
+      <article class="content-section" id="testcase">
+        <h2><span class="cs-num">04</span> Writing Test Cases</h2>
+        <p>A test case is a set of conditions or variables under which a tester determines whether a system works correctly. A good test case is clear, reusable, and traceable to requirements.</p>
+        <div class="join-visual">
+          <div class="jv-item" style="--jc:#f97316"><div class="jv-label">Test Case ID</div><div class="jv-desc">Unique identifier (e.g., TC_LOGIN_001)</div></div>
+          <div class="jv-item" style="--jc:#3b82f6"><div class="jv-label">Test Description</div><div class="jv-desc">What is being tested and why</div></div>
+          <div class="jv-item" style="--jc:#10b981"><div class="jv-label">Preconditions</div><div class="jv-desc">Setup required before test execution</div></div>
+          <div class="jv-item" style="--jc:#a855f7"><div class="jv-label">Expected Result</div><div class="jv-desc">The outcome if the system works correctly</div></div>
+        </div>
+        <div class="callout callout-tip"><i class="fas fa-star"></i><div><strong>Tip:</strong> Always write test cases from the user's perspective. Ask: "What would a user do?" not "What can I test?"</div></div>
+      </article>
+      <article class="content-section" id="bugreport">
+        <h2><span class="cs-num">07</span> Bug Reporting</h2>
+        <p>A good bug report saves developer time and leads to faster fixes. Every bug report must have enough information to reproduce, understand, and fix the issue.</p>
+        <ul class="content-list">
+          <li><strong>Title:</strong> Short, descriptive summary of the bug</li>
+          <li><strong>Steps to Reproduce:</strong> Numbered, exact steps</li>
+          <li><strong>Expected Result:</strong> What should happen</li>
+          <li><strong>Actual Result:</strong> What actually happened</li>
+          <li><strong>Severity/Priority:</strong> Impact and urgency classification</li>
+          <li><strong>Environment:</strong> OS, browser, app version</li>
+          <li><strong>Attachments:</strong> Screenshots, videos, logs</li>
+        </ul>
+      </article>
+      <article class="content-section" id="interview">
+        <h2><span class="cs-num">10</span> Interview Q&A</h2>
+        <div class="qa-list">
+          <div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What is the difference between Severity and Priority?</div><div class="qa-a"><strong>Severity</strong> = Impact of the bug on the application (Critical, Major, Minor, Trivial). <strong>Priority</strong> = Order in which the bug should be fixed (High, Medium, Low). A UI typo on the homepage may have Low Severity but High Priority.</div></div>
+          <div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What is the difference between Smoke and Sanity testing?</div><div class="qa-a"><strong>Smoke Testing</strong> is a preliminary check to see if the build is stable enough for further testing. <strong>Sanity Testing</strong> is a focused test after a bug fix to verify the fix works without breaking related features.</div></div>
+          <div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What is Exploratory Testing?</div><div class="qa-a">Exploratory testing is simultaneous learning, test design, and execution. The tester explores the application without predefined test cases, using intuition and experience to find bugs.</div></div>
+        </div>
+      </article>
+      <div class="topic-nav-btns">
+        <a href="index.html#topics" class="tnb tnb-prev"><i class="fas fa-arrow-left"></i> All Topics</a>
+        <a href="api.html" class="tnb tnb-next">API Testing <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    const snavLinks = document.querySelectorAll('.snav-link');
+    const io = new IntersectionObserver(e => { e.forEach(en => { if(en.isIntersecting){ snavLinks.forEach(l=>l.classList.remove('active')); const l=document.querySelector(`.snav-link[href="#${en.target.id}"]`); if(l)l.classList.add('active'); } }); }, {rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.content-section').forEach(s=>io.observe(s));
+  </script>
+</body>
+</html>

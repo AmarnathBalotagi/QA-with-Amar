@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Selenium – QA with AMAR</title>
+  <link rel="stylesheet" href="style.css"/><link rel="stylesheet" href="topic.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span></a>
+    <div class="nav-links" id="navLinks"><a href="index.html" class="nav-link">Home</a><a href="index.html#topics" class="nav-link">Topics</a><a href="index.html#about" class="nav-link">About</a></div>
+    <div class="nav-right"><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </nav>
+  <div class="topic-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-icon" style="--ic:#a855f7;--ib:rgba(168,85,247,0.08)"><i class="fas fa-code"></i></div>
+        <div><div class="sidebar-label" style="color:#a855f7">Selenium</div><div class="sidebar-count">22 Articles</div></div>
+      </div>
+      <nav class="sidebar-nav"><div class="snav-group"><div class="snav-title">Getting Started</div><a href="#intro" class="snav-link active"><i class="fas fa-circle-dot"></i> Selenium Introduction</a><a href="#setup" class="snav-link"><i class="fas fa-circle-dot"></i> Setup & Configuration</a></div><div class="snav-group"><div class="snav-title">Core Concepts</div><a href="#locators" class="snav-link"><i class="fas fa-circle-dot"></i> Locators & Selectors</a><a href="#waits" class="snav-link"><i class="fas fa-circle-dot"></i> Waits & Synchronization</a><a href="#pom" class="snav-link"><i class="fas fa-circle-dot"></i> Page Object Model</a></div><div class="snav-group"><div class="snav-title">Frameworks</div><a href="#testng" class="snav-link"><i class="fas fa-circle-dot"></i> TestNG / PyTest</a><a href="#cicd" class="snav-link"><i class="fas fa-circle-dot"></i> CI/CD with Jenkins</a><a href="#interview" class="snav-link"><i class="fas fa-circle-dot"></i> Interview Q&A</a></div></nav>
+    </aside>
+    <main class="topic-main">
+      <div class="topic-breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><a href="index.html#topics">Topics</a><i class="fas fa-chevron-right"></i><span style="color:#a855f7">Selenium</span></div>
+      <div class="topic-hero" style="--tc:#a855f7;--tb:rgba(168,85,247,0.08)">
+        <div class="th-icon"><i class="fas fa-code"></i></div>
+        <div><h1>Selenium</h1><p>Structured, practical articles to master Selenium — from basics to advanced, written for real QA work.</p>
+        <div class="th-meta"><span><i class="fas fa-book-open"></i> 22 Articles</span><span><i class="fas fa-signal"></i> Beginner to Advanced</span></div></div>
+      </div>
+      <article class="content-section" id="intro"><h2><span class="cs-num">01</span> Selenium Introduction</h2><p>Selenium is an open-source framework for automating web browsers. It supports multiple languages (Java, Python, C#) and browsers (Chrome, Firefox, Edge). QA engineers use Selenium to automate repetitive UI test cases and build regression test suites.</p><div class="callout callout-info"><i class="fas fa-lightbulb"></i><div><strong>Components:</strong> Selenium WebDriver (core), Selenium Grid (parallel/remote), Selenium IDE (record & playback).</div></div></article><article class="content-section" id="locators"><h2><span class="cs-num">03</span> Locators & Selectors</h2><p>Locators tell Selenium how to find elements on the page. Choosing the right locator is critical for test stability.</p><div class="code-snippet"><div class="cs-bar"><span>Python — Selenium Locators</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div><pre>from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome()
+driver.get("https://example.com")
+
+# By ID (most reliable)
+el = driver.find_element(By.ID, "login-btn")
+
+# By CSS Selector
+el = driver.find_element(By.CSS_SELECTOR, ".form input[type=email]")
+
+# By XPath
+el = driver.find_element(By.XPATH, "//button[text()=Submit]")
+
+el.click()</pre></div><div class="callout callout-tip"><i class="fas fa-star"></i><div><strong>Priority:</strong> ID > Name > CSS Selector > XPath. Avoid brittle XPath like //div[3]/span[2].</div></div></article><article class="content-section" id="pom"><h2><span class="cs-num">05</span> Page Object Model</h2><p>POM is a design pattern that creates an object repository for web elements. Each page of the app has a corresponding class that holds its elements and actions — making tests more readable and maintainable.</p><div class="code-snippet"><div class="cs-bar"><span>Python — POM Example</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div><pre>class LoginPage:
+    def __init__(self, driver):
+        self.driver = driver
+        self.email_field = (By.ID, "email")
+        self.password_field = (By.ID, "password")
+        self.login_btn = (By.ID, "login-btn")
+
+    def login(self, email, password):
+        self.driver.find_element(*self.email_field).send_keys(email)
+        self.driver.find_element(*self.password_field).send_keys(password)
+        self.driver.find_element(*self.login_btn).click()
+
+# In your test:
+login_page = LoginPage(driver)
+login_page.login("amar@test.com", "pass123")</pre></div></article><article class="content-section" id="interview"><h2><span class="cs-num">08</span> Interview Q&A</h2><div class="qa-list"><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What is the difference between implicit and explicit waits?</div><div class="qa-a"><strong>Implicit wait</strong> sets a global timeout for all element searches. <strong>Explicit wait</strong> waits for a specific condition (like element to be clickable) on a specific element. Prefer explicit waits to avoid race conditions.</div></div><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> What is the Page Object Model and why use it?</div><div class="qa-a">POM separates test logic from element locators. When the UI changes, you only update the page class — not every test. It makes tests readable, reusable, and maintainable.</div></div></div></article>
+      <div class="topic-nav-btns">
+        <a href="sql.html" class="tnb tnb-prev"><i class="fas fa-arrow-left"></i> SQL for QA</a>
+        <a href="ai-testing.html" class="tnb tnb-next">AI Testing <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    function copyCode(btn) { const pre=btn.closest('.code-snippet').querySelector('pre'); navigator.clipboard.writeText(pre.textContent).then(()=>{ btn.innerHTML='<i class="fas fa-check"></i> Copied!'; btn.style.color='var(--green)'; setTimeout(()=>{ btn.innerHTML='<i class="fas fa-copy"></i> Copy'; btn.style.color=''; },2000); }); }
+    const snavLinks=document.querySelectorAll('.snav-link');
+    const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){snavLinks.forEach(l=>l.classList.remove('active'));const l=document.querySelector('.snav-link[href="#'+en.target.id+'"]');if(l)l.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.content-section').forEach(s=>io.observe(s));
+  </script>
+</body>
+</html>

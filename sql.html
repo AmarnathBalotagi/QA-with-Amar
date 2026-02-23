@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL for QA – QA with AMAR</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="topic.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#topics" class="nav-link">Topics</a>
+      <a href="index.html#articles" class="nav-link">Articles</a>
+      <a href="index.html#about" class="nav-link">About</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="topic-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-icon" style="--ic:#10b981;--ib:rgba(16,185,129,0.12)"><i class="fas fa-database"></i></div>
+        <div>
+          <div class="sidebar-label" style="color:#10b981">SQL for QA</div>
+          <div class="sidebar-count">24 Articles</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="snav-group">
+          <div class="snav-title">Getting Started</div>
+          <a href="#intro" class="snav-link active"><i class="fas fa-circle-dot"></i> Introduction to SQL</a>
+          <a href="#setup" class="snav-link"><i class="fas fa-circle-dot"></i> Setting Up MySQL</a>
+          <a href="#basics" class="snav-link"><i class="fas fa-circle-dot"></i> SQL Basics</a>
+        </div>
+        <div class="snav-group">
+          <div class="snav-title">Core Queries</div>
+          <a href="#select" class="snav-link"><i class="fas fa-circle-dot"></i> SELECT Queries</a>
+          <a href="#where" class="snav-link"><i class="fas fa-circle-dot"></i> WHERE Clause</a>
+          <a href="#joins" class="snav-link"><i class="fas fa-circle-dot"></i> SQL JOINs</a>
+          <a href="#groupby" class="snav-link"><i class="fas fa-circle-dot"></i> GROUP BY & HAVING</a>
+          <a href="#subquery" class="snav-link"><i class="fas fa-circle-dot"></i> Subqueries</a>
+        </div>
+        <div class="snav-group">
+          <div class="snav-title">Data Manipulation</div>
+          <a href="#insert" class="snav-link"><i class="fas fa-circle-dot"></i> INSERT / UPDATE / DELETE</a>
+          <a href="#null" class="snav-link"><i class="fas fa-circle-dot"></i> NULL Handling</a>
+          <a href="#functions" class="snav-link"><i class="fas fa-circle-dot"></i> SQL Functions</a>
+        </div>
+        <div class="snav-group">
+          <div class="snav-title">QA Specific</div>
+          <a href="#validation" class="snav-link"><i class="fas fa-circle-dot"></i> Data Validation Queries</a>
+          <a href="#stored" class="snav-link"><i class="fas fa-circle-dot"></i> Stored Procedures</a>
+          <a href="#interview" class="snav-link"><i class="fas fa-circle-dot"></i> Interview Q&A</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="topic-main">
+      <div class="topic-breadcrumb">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i>
+        <a href="index.html#topics">Topics</a> <i class="fas fa-chevron-right"></i>
+        <span style="color:#10b981">SQL for QA</span>
+      </div>
+
+      <div class="topic-hero" style="--tc:#10b981;--tb:rgba(16,185,129,0.08)">
+        <div class="th-icon"><i class="fas fa-database"></i></div>
+        <div>
+          <h1>SQL for QA Engineers</h1>
+          <p>Database testing, validation queries, JOINs, stored procedures and everything a QA engineer needs to know about SQL.</p>
+          <div class="th-meta">
+            <span><i class="fas fa-book-open"></i> 24 Articles</span>
+            <span><i class="fas fa-signal"></i> Beginner to Advanced</span>
+            <span><i class="fas fa-clock"></i> ~4 hours to read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT SECTIONS -->
+      <article class="content-section" id="intro">
+        <h2><span class="cs-num">01</span> Introduction to SQL</h2>
+        <p>SQL (Structured Query Language) is the standard language for managing and querying relational databases. As a QA engineer, SQL is essential for backend testing — verifying that data is stored correctly, validating database states after test runs, and catching bugs that don't show up in the UI.</p>
+        <div class="callout callout-info">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>Why QA engineers need SQL:</strong> Often the UI passes but the database has incorrect or missing data. SQL lets you verify the truth at the source.</div>
+        </div>
+        <p>Common use cases for QA:</p>
+        <ul class="content-list">
+          <li>Verifying that form submissions are saved correctly</li>
+          <li>Checking data integrity after API calls</li>
+          <li>Validating that deleted records are removed</li>
+          <li>Comparing expected vs actual data in test assertions</li>
+        </ul>
+      </article>
+
+      <article class="content-section" id="select">
+        <h2><span class="cs-num">04</span> SELECT Queries</h2>
+        <p>The <code>SELECT</code> statement is the most used SQL command — it retrieves data from one or more tables.</p>
+        <div class="code-snippet">
+          <div class="cs-bar"><span>SQL</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+          <pre>-- Basic SELECT
+SELECT * FROM users;
+
+-- Select specific columns
+SELECT id, name, email FROM users;
+
+-- With alias
+SELECT id, name AS full_name, email FROM users;
+
+-- Distinct values
+SELECT DISTINCT status FROM orders;</pre>
+        </div>
+        <div class="callout callout-tip">
+          <i class="fas fa-star"></i>
+          <div><strong>QA Tip:</strong> Avoid <code>SELECT *</code> in automated test validations — always specify columns so changes to table structure don't silently break your assertions.</div>
+        </div>
+      </article>
+
+      <article class="content-section" id="where">
+        <h2><span class="cs-num">05</span> WHERE Clause & Filtering</h2>
+        <p>The <code>WHERE</code> clause filters rows based on conditions. It's fundamental for targeting specific records in your QA validations.</p>
+        <div class="code-snippet">
+          <div class="cs-bar"><span>SQL</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+          <pre>-- Simple condition
+SELECT * FROM users WHERE status = 'active';
+
+-- Multiple conditions
+SELECT * FROM orders
+WHERE status = 'pending' AND amount > 1000;
+
+-- IN clause
+SELECT * FROM users
+WHERE country IN ('India', 'USA', 'UK');
+
+-- LIKE pattern matching
+SELECT * FROM users WHERE email LIKE '%@gmail.com';
+
+-- BETWEEN range
+SELECT * FROM orders
+WHERE created_at BETWEEN '2024-01-01' AND '2024-12-31';
+
+-- IS NULL check
+SELECT * FROM users WHERE phone IS NULL;</pre>
+        </div>
+      </article>
+
+      <article class="content-section" id="joins">
+        <h2><span class="cs-num">06</span> SQL JOINs</h2>
+        <p>JOINs combine rows from two or more tables based on a related column. Understanding JOINs is critical for validating relational data in QA.</p>
+
+        <div class="join-visual">
+          <div class="jv-item" style="--jc:#3b82f6">
+            <div class="jv-label">INNER JOIN</div>
+            <div class="jv-desc">Returns only matching rows from BOTH tables</div>
+          </div>
+          <div class="jv-item" style="--jc:#10b981">
+            <div class="jv-label">LEFT JOIN</div>
+            <div class="jv-desc">All rows from LEFT table + matching from RIGHT. NULL if no match.</div>
+          </div>
+          <div class="jv-item" style="--jc:#f97316">
+            <div class="jv-label">RIGHT JOIN</div>
+            <div class="jv-desc">All rows from RIGHT table + matching from LEFT.</div>
+          </div>
+          <div class="jv-item" style="--jc:#a855f7">
+            <div class="jv-label">FULL JOIN</div>
+            <div class="jv-desc">All rows from BOTH tables. NULL where no match.</div>
+          </div>
+        </div>
+
+        <div class="code-snippet">
+          <div class="cs-bar"><span>SQL</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+          <pre>-- INNER JOIN: Orders with customer details
+SELECT o.id, o.amount, u.name, u.email
+FROM orders o
+INNER JOIN users u ON o.user_id = u.id;
+
+-- LEFT JOIN: All users, even those with no orders
+SELECT u.name, o.amount
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id;
+
+-- QA Validation: Find orders with no user (data integrity bug!)
+SELECT o.id, o.user_id
+FROM orders o
+LEFT JOIN users u ON o.user_id = u.id
+WHERE u.id IS NULL;</pre>
+        </div>
+      </article>
+
+      <article class="content-section" id="validation">
+        <h2><span class="cs-num">11</span> Data Validation Queries for QA</h2>
+        <p>These are the most practical SQL patterns used daily by QA engineers to validate test results:</p>
+        <div class="code-snippet">
+          <div class="cs-bar"><span>SQL</span><button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button></div>
+          <pre>-- 1. Verify row count after insert
+SELECT COUNT(*) FROM users WHERE created_at >= NOW() - INTERVAL 1 MINUTE;
+
+-- 2. Check for duplicate emails
+SELECT email, COUNT(*) as cnt
+FROM users
+GROUP BY email HAVING cnt > 1;
+
+-- 3. Verify specific field values after API test
+SELECT id, status, updated_at
+FROM orders
+WHERE id = 12345;
+
+-- 4. Check for orphan records
+SELECT p.id, p.product_id
+FROM order_items p
+LEFT JOIN products pr ON p.product_id = pr.id
+WHERE pr.id IS NULL;
+
+-- 5. Verify cascade delete
+SELECT * FROM user_sessions WHERE user_id = 999; -- should be 0 rows</pre>
+        </div>
+        <div class="callout callout-success">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>Best Practice:</strong> Always run validation queries <em>before and after</em> your test to confirm the change happened correctly — this is called pre/post condition validation.</div>
+        </div>
+      </article>
+
+      <article class="content-section" id="interview">
+        <h2><span class="cs-num">12</span> SQL Interview Q&A for QA Roles</h2>
+        <div class="qa-list">
+          <div class="qa-item">
+            <div class="qa-q"><i class="fas fa-question-circle"></i> What is the difference between WHERE and HAVING?</div>
+            <div class="qa-a"><strong>WHERE</strong> filters rows before grouping. <strong>HAVING</strong> filters groups after GROUP BY. You cannot use aggregate functions in WHERE, but you can in HAVING.</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q"><i class="fas fa-question-circle"></i> What is NULL and how do you check for it?</div>
+            <div class="qa-a">NULL represents missing or unknown data. You CANNOT use <code>= NULL</code> — always use <code>IS NULL</code> or <code>IS NOT NULL</code>.</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q"><i class="fas fa-question-circle"></i> What is the difference between INNER JOIN and LEFT JOIN?</div>
+            <div class="qa-a">INNER JOIN returns only rows that have matching values in both tables. LEFT JOIN returns all rows from the left table, and matched rows from the right — unmatched right-side values appear as NULL.</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q"><i class="fas fa-question-circle"></i> How would you verify data after an API test?</div>
+            <div class="qa-a">Query the database directly using <code>SELECT</code> with the relevant ID or criteria, and compare the actual values stored against the expected payload sent via the API.</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="topic-nav-btns">
+        <a href="manual.html" class="tnb tnb-prev"><i class="fas fa-arrow-left"></i> Manual Testing</a>
+        <a href="selenium.html" class="tnb tnb-next">Selenium <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Copy code
+    function copyCode(btn) {
+      const pre = btn.closest('.code-snippet').querySelector('pre');
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        btn.style.color = 'var(--green)';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy'; btn.style.color = ''; }, 2000);
+      });
+    }
+    // Active sidebar link on scroll
+    const sections = document.querySelectorAll('.content-section');
+    const snavLinks = document.querySelectorAll('.snav-link');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          snavLinks.forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`.snav-link[href="#${e.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Testing – QA with AMAR</title>
+  <link rel="stylesheet" href="style.css"/><link rel="stylesheet" href="topic.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo"><span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span></a>
+    <div class="nav-links" id="navLinks"><a href="index.html" class="nav-link">Home</a><a href="index.html#topics" class="nav-link">Topics</a><a href="index.html#about" class="nav-link">About</a></div>
+    <div class="nav-right"><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+  </nav>
+  <div class="topic-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-icon" style="--ic:#ec4899;--ib:rgba(236,72,153,0.08)"><i class="fas fa-robot"></i></div>
+        <div><div class="sidebar-label" style="color:#ec4899">AI Testing</div><div class="sidebar-count">14 Articles</div></div>
+      </div>
+      <nav class="sidebar-nav"><div class="snav-group"><div class="snav-title">Introduction</div><a href="#intro" class="snav-link active"><i class="fas fa-circle-dot"></i> AI in QA Testing</a><a href="#chatgpt" class="snav-link"><i class="fas fa-circle-dot"></i> ChatGPT for QA</a></div><div class="snav-group"><div class="snav-title">Tools & Techniques</div><a href="#selfhealing" class="snav-link"><i class="fas fa-circle-dot"></i> Self-Healing Locators</a><a href="#visual" class="snav-link"><i class="fas fa-circle-dot"></i> Visual AI Testing</a><a href="#copilot" class="snav-link"><i class="fas fa-circle-dot"></i> GitHub Copilot for QA</a></div><div class="snav-group"><div class="snav-title">Practical</div><a href="#prompts" class="snav-link"><i class="fas fa-circle-dot"></i> Useful AI Prompts</a><a href="#future" class="snav-link"><i class="fas fa-circle-dot"></i> Future of QA with AI</a></div></nav>
+    </aside>
+    <main class="topic-main">
+      <div class="topic-breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><a href="index.html#topics">Topics</a><i class="fas fa-chevron-right"></i><span style="color:#ec4899">AI Testing</span></div>
+      <div class="topic-hero" style="--tc:#ec4899;--tb:rgba(236,72,153,0.08)">
+        <div class="th-icon"><i class="fas fa-robot"></i></div>
+        <div><h1>AI Testing</h1><p>Structured, practical articles to master AI Testing — from basics to advanced, written for real QA work.</p>
+        <div class="th-meta"><span><i class="fas fa-book-open"></i> 14 Articles</span><span><i class="fas fa-signal"></i> Beginner to Advanced</span></div></div>
+      </div>
+      <article class="content-section" id="intro"><h2><span class="cs-num">01</span> AI in QA Testing</h2><p>Artificial Intelligence is transforming software testing. AI tools can generate test cases, predict defect-prone areas, self-heal broken locators, and even write automation code. QA engineers who embrace AI tools will be significantly more productive.</p><div class="callout callout-info"><i class="fas fa-lightbulb"></i><div><strong>Important:</strong> AI assists QA engineers — it does not replace them. Critical thinking, domain knowledge, and exploratory testing still require humans.</div></div></article><article class="content-section" id="chatgpt"><h2><span class="cs-num">02</span> ChatGPT for QA</h2><p>ChatGPT is one of the most powerful tools for QA tasks right now. Here are practical use cases:</p><ul class="content-list"><li>Generate test cases from requirements or user stories</li><li>Write Selenium/Python test scripts from plain English descriptions</li><li>Suggest edge cases and boundary values you might have missed</li><li>Explain SQL queries or error messages quickly</li><li>Draft professional bug reports</li></ul><div class="callout callout-tip"><i class="fas fa-star"></i><div><strong>Sample Prompt:</strong> "Generate 10 test cases for a login page with email and password fields, including positive, negative, and edge case scenarios."</div></div></article><article class="content-section" id="prompts"><h2><span class="cs-num">06</span> Useful AI Prompts for QA</h2><div class="qa-list"><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> Test Case Generation Prompt</div><div class="qa-a">"You are a QA engineer. Generate comprehensive test cases for [feature description]. Include positive tests, negative tests, boundary values, and edge cases. Format as a table with Test ID, Description, Steps, Expected Result."</div></div><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> Bug Report Prompt</div><div class="qa-a">"Write a professional bug report for the following issue: [describe what you observed]. Include Title, Steps to Reproduce, Expected Result, Actual Result, Severity, and Environment."</div></div><div class="qa-item"><div class="qa-q"><i class="fas fa-question-circle"></i> Selenium Code Prompt</div><div class="qa-a">"Write a Selenium Python test using Page Object Model that tests the login functionality of a web app. The login page has fields with IDs: email, password, and a button with ID: login-btn."</div></div></div></article>
+      <div class="topic-nav-btns">
+        <a href="selenium.html" class="tnb tnb-prev"><i class="fas fa-arrow-left"></i> Selenium</a>
+        <a href="istqb.html" class="tnb tnb-next">ISTQB <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    function copyCode(btn) { const pre=btn.closest('.code-snippet').querySelector('pre'); navigator.clipboard.writeText(pre.textContent).then(()=>{ btn.innerHTML='<i class="fas fa-check"></i> Copied!'; btn.style.color='var(--green)'; setTimeout(()=>{ btn.innerHTML='<i class="fas fa-copy"></i> Copy'; btn.style.color=''; },2000); }); }
+    const snavLinks=document.querySelectorAll('.snav-link');
+    const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){snavLinks.forEach(l=>l.classList.remove('active'));const l=document.querySelector('.snav-link[href="#'+en.target.id+'"]');if(l)l.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.content-section').forEach(s=>io.observe(s));
+  </script>
+</body>
+</html>

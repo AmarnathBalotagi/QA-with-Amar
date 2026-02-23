@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QA with AMAR – Learn Testing Like a Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-text">QA<span>.</span>AMAR</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#topics" class="nav-link">Topics</a>
+      <a href="#articles" class="nav-link">Articles</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <a href="#topics" class="btn-start">Start Learning</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> Learn · Test · Automate</div>
+      <h1 class="hero-title">
+        Your <span class="ht-accent">Complete Guide</span><br>
+        to QA Testing
+      </h1>
+      <p class="hero-subtitle">
+        From Manual Testing to AI-powered automation — master every QA skill<br>
+        with structured, practical articles by <strong>Amar</strong>.
+      </p>
+      <div class="hero-topic-pills">
+        <a href="manual.html" class="hpill" style="--hc:#f97316"><i class="fas fa-clipboard-check"></i> Manual Testing</a>
+        <a href="api.html" class="hpill" style="--hc:#3b82f6"><i class="fas fa-plug"></i> API Testing</a>
+        <a href="sql.html" class="hpill" style="--hc:#10b981"><i class="fas fa-database"></i> SQL</a>
+        <a href="selenium.html" class="hpill" style="--hc:#a855f7"><i class="fas fa-code"></i> Selenium</a>
+        <a href="ai-testing.html" class="hpill" style="--hc:#ec4899"><i class="fas fa-robot"></i> AI Testing</a>
+        <a href="istqb.html" class="hpill" style="--hc:#f59e0b"><i class="fas fa-certificate"></i> ISTQB</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="120">0</span><span>+</span><p>Articles</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span></span><p>Topics</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="8500">0</span><span>+</span><p>Readers</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="code-title-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="code-filename">test_login.py</span>
+        </div>
+        <pre class="code-block" id="codeTyper"></pre>
+      </div>
+      <div class="floating-badge b1"><i class="fas fa-check-circle"></i> Test Passed</div>
+      <div class="floating-badge b2"><i class="fas fa-bug"></i> Bug Found</div>
+      <div class="floating-badge b3"><i class="fas fa-robot"></i> AI Assisted</div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="topics-section" id="topics">
+    <div class="section-header">
+      <div class="section-tag">// TOPICS</div>
+      <h2>Choose Your Topic</h2>
+      <p>Pick a skill and start learning with structured articles, examples and practice questions</p>
+    </div>
+    <div class="topics-grid">
+
+      <div class="topic-card" onclick="location.href='manual.html'">
+        <div class="tc-top">
+          <div class="topic-icon" style="--ic:#f97316;--ib:rgba(249,115,22,0.12)"><i class="fas fa-clipboard-check"></i></div>
+          <span class="tc-count">32 Articles</span>
+        </div>
+        <div class="tc-label" style="color:#f97316">Manual Testing</div>
+        <h3>Test Cases, Bug Reports & SDLC</h3>
+        <p>Learn test case writing, defect lifecycle, STLC/SDLC, Agile QA, and all fundamental QA concepts from scratch.</p>
+        <div class="topic-pills"><span>Test Cases</span><span>Bug Reports</span><span>SDLC</span><span>Agile</span></div>
+        <div class="tc-explore">Explore Topic <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <div class="topic-card" onclick="location.href='api.html'">
+        <div class="tc-top">
+          <div class="topic-icon" style="--ic:#3b82f6;--ib:rgba(59,130,246,0.12)"><i class="fas fa-plug"></i></div>
+          <span class="tc-count">28 Articles</span>
+        </div>
+        <div class="tc-label" style="color:#3b82f6">API Testing</div>
+        <h3>REST, Postman & Automation</h3>
+        <p>Master REST APIs, HTTP methods, Postman collections, Newman CLI, and Python-based API automation.</p>
+        <div class="topic-pills"><span>Postman</span><span>REST API</span><span>Newman</span><span>Python</span></div>
+        <div class="tc-explore">Explore Topic <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <div class="topic-card" onclick="location.href='sql.html'">
+        <div class="tc-top">
+          <div class="topic-icon" style="--ic:#10b981;--ib:rgba(16,185,129,0.12)"><i class="fas fa-database"></i></div>
+          <span class="tc-count">24 Articles</span>
+        </div>
+        <div class="tc-label" style="color:#10b981">SQL for QA</div>
+        <h3>Database Testing & Queries</h3>
+        <p>Write SQL queries to validate data, perform backend testing, JOINs, stored procedures and data assertions.</p>
+        <div class="topic-pills"><span>SELECT</span><span>JOINs</span><span>Stored Procs</span><span>Validation</span></div>
+        <div class="tc-explore">Explore Topic <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <div class="topic-card" onclick="location.href='selenium.html'">
+        <div class="tc-top">
+          <div class="topic-icon" style="--ic:#a855f7;--ib:rgba(168,85,247,0.12)"><i class="fas fa-code"></i></div>
+          <span class="tc-count">22 Articles</span>
+        </div>
+        <div class="tc-label" style="color:#a855f7">Selenium</div>
+        <h3>Web UI Automation with Java/Python</h3>
+        <p>Build robust Selenium WebDriver frameworks using Page Object Model, TestNG, PyTest, and CI/CD integration.</p>
+        <div class="topic-pills"><span>WebDriver</span><span>POM</span><span>TestNG</span><span>Jenkins</span></div>
+        <div class="tc-explore">Explore Topic <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <div class="topic-card featured-card" onclick="location.href='ai-testing.html'">
+        <div class="tc-top">
+          <div class="topic-icon" style="--ic:#ec4899;--ib:rgba(236,72,153,0.12)"><i class="fas fa-robot"></i></div>
+          <span class="tc-count new-tag">NEW · 14 Articles</span>
+        </div>
+        <div class="tc-label" style="color:#ec4899">AI Testing</div>
+        <h3>AI-Powered Test Automation</h3>
+        <p>Use AI to generate test cases, self-healing locators, visual testing, and ChatGPT-powered QA workflows.</p>
+        <div class="topic-pills"><span>ChatGPT</span><span>Self-Healing</span><span>Visual AI</span><span>Copilot</span></div>
+        <div class="tc-explore">Explore Topic <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+      <div class="topic-card" onclick="location.href='istqb.html'">
+        <div class="tc-top">
+          <div class="topic-icon" style="--ic:#f59e0b;--ib:rgba(245,158,11,0.12)"><i class="fas fa-certificate"></i></div>
+          <span class="tc-count">18 Articles</span>
+        </div>
+        <div class="tc-label" style="color:#f59e0b">ISTQB</div>
+        <h3>Foundation Level Certification Prep</h3>
+        <p>Complete ISTQB CTFL prep — syllabus topics, sample questions, mock tests, and exam strategies.</p>
+        <div class="topic-pills"><span>CTFL</span><span>Mock Tests</span><span>Syllabus</span><span>Q&A</span></div>
+        <div class="tc-explore">Explore Topic <i class="fas fa-arrow-right"></i></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section class="articles-section" id="articles">
+    <div class="section-header">
+      <div class="section-tag">// ARTICLES</div>
+      <h2>Latest Articles</h2>
+      <p>Practical, clear, and to the point — curated for real QA work</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="manual">Manual</button>
+      <button class="filter-btn" data-filter="api">API</button>
+      <button class="filter-btn" data-filter="sql">SQL</button>
+      <button class="filter-btn" data-filter="selenium">Selenium</button>
+      <button class="filter-btn" data-filter="ai">AI</button>
+      <button class="filter-btn" data-filter="istqb">ISTQB</button>
+    </div>
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search articles... (Ctrl+K)" />
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+      <article class="article-card" data-cat="manual" onclick="location.href='manual.html'">
+        <div class="article-cat" style="--ac:#f97316">Manual</div>
+        <h3>Writing Effective Test Cases: A Complete Guide</h3>
+        <p>Learn how to write clear, concise test cases that your whole team can understand and execute.</p>
+        <div class="article-footer"><span class="read-time"><i class="fas fa-clock"></i> 8 min</span><span class="article-level beginner">Beginner</span></div>
+      </article>
+      <article class="article-card" data-cat="api" onclick="location.href='api.html'">
+        <div class="article-cat" style="--ac:#3b82f6">API</div>
+        <h3>Mastering Postman: Collections, Environments & Scripts</h3>
+        <p>Deep-dive into Postman — pre-request scripts, test assertions, environment variables, and Newman CLI.</p>
+        <div class="article-footer"><span class="read-time"><i class="fas fa-clock"></i> 12 min</span><span class="article-level intermediate">Intermediate</span></div>
+      </article>
+      <article class="article-card" data-cat="sql" onclick="location.href='sql.html'">
+        <div class="article-cat" style="--ac:#10b981">SQL</div>
+        <h3>SQL Joins Explained for QA Engineers</h3>
+        <p>INNER, LEFT, RIGHT, FULL JOIN — with real-world QA database validation scenarios.</p>
+        <div class="article-footer"><span class="read-time"><i class="fas fa-clock"></i> 10 min</span><span class="article-level beginner">Beginner</span></div>
+      </article>
+      <article class="article-card" data-cat="selenium" onclick="location.href='selenium.html'">
+        <div class="article-cat" style="--ac:#a855f7">Selenium</div>
+        <h3>Page Object Model – The Right Way</h3>
+        <p>Build maintainable Selenium frameworks using POM design pattern in Java and Python.</p>
+        <div class="article-footer"><span class="read-time"><i class="fas fa-clock"></i> 15 min</span><span class="article-level intermediate">Intermediate</span></div>
+      </article>
+      <article class="article-card" data-cat="ai" onclick="location.href='ai-testing.html'">
+        <div class="article-cat" style="--ac:#ec4899">AI</div>
+        <h3>Using ChatGPT to Generate Test Cases in Seconds</h3>
+        <p>Practical prompts and workflows to use AI as your QA co-pilot for faster test case generation.</p>
+        <div class="article-footer"><span class="read-time"><i class="fas fa-clock"></i> 7 min</span><span class="article-level beginner">Beginner</span></div>
+      </article>
+      <article class="article-card" data-cat="istqb" onclick="location.href='istqb.html'">
+        <div class="article-cat" style="--ac:#f59e0b">ISTQB</div>
+        <h3>ISTQB Foundation Level: Complete Syllabus Breakdown</h3>
+        <p>Chapter-by-chapter breakdown with key concepts, definitions, and exam tips you must know.</p>
+        <div class="article-footer"><span class="read-time"><i class="fas fa-clock"></i> 20 min</span><span class="article-level intermediate">Intermediate</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <div class="about-avatar"><div class="avatar-circle"><i class="fas fa-user-ninja"></i></div></div>
+      <div class="about-text">
+        <div class="section-tag">// ABOUT AMAR</div>
+        <h2>Hey, I'm <span>Amar</span> 👋</h2>
+        <p>A passionate QA Engineer with hands-on experience in manual testing, API automation, database testing, and Selenium frameworks. I built this platform so every QA aspirant can find clear, practical knowledge in one place.</p>
+        <p>Think of this as your <strong>QA Wikipedia</strong> — structured, searchable, and always growing.</p>
+        <div class="about-skills">
+          <span>Manual Testing</span><span>Postman</span><span>Python</span>
+          <span>SQL</span><span>Selenium</span><span>AI QA</span><span>ISTQB</span>
+        </div>
+        <a href="#topics" class="btn-primary">Start Learning <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <div class="nl-icon"><i class="fas fa-envelope-open-text"></i></div>
+      <h2>Stay Updated</h2>
+      <p>Get the latest QA articles and resources straight to your inbox</p>
+      <div class="nl-form">
+        <input type="email" id="emailInput" placeholder="your@email.com" />
+        <button class="btn-subscribe" id="subscribeBtn">Subscribe <i class="fas fa-paper-plane"></i></button>
+      </div>
+      <div class="nl-success" id="nlSuccess">🎉 You're in! Welcome to the QA family.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:10px"><span class="logo-qa">QA</span><span class="logo-dot">.</span><span class="logo-amar">AMAR</span></div>
+        <p>Empowering QA engineers with knowledge, tools, and community.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <h4>Topics</h4>
+          <a href="manual.html">Manual Testing</a>
+          <a href="api.html">API Testing</a>
+          <a href="sql.html">SQL for QA</a>
+          <a href="selenium.html">Selenium</a>
+          <a href="ai-testing.html">AI Testing</a>
+          <a href="istqb.html">ISTQB</a>
+        </div>
+        <div class="fl-col">
+          <h4>Resources</h4>
+          <a href="#">Interview Q&A</a>
+          <a href="#">Cheat Sheets</a>
+          <a href="#">Projects</a>
+          <a href="#">Roadmap</a>
+        </div>
+        <div class="fl-col">
+          <h4>Connect</h4>
+          <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="#"><i class="fab fa-github"></i> GitHub</a>
+          <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 QA with AMAR — Built with ❤️ for QA Engineers</p></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
